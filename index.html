@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>عيد ميلاد آية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fff7ef;
+    --bg-soft:#ffeef2;
+    --surface:#ffffff;
+    --surface-2:#fff1e6;
+    --ink:#33141f;
+    --ink-soft:#6d4353;
+    --berry:#8e1f47;
+    --berry-deep:#5f1230;
+    --rose:#e5536b;
+    --rose-soft:#ffd9df;
+    --gold:#c9922e;
+    --gold-soft:#f7e3b8;
+    --teal:#177567;
+    --teal-soft:#d3efe9;
+    --line:#f0d7cd;
+    --shadow:0 18px 40px rgba(94,18,48,.14);
+    --chat-in:#ffffff;
+    --chat-out:#d9f2ec;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1c1016;
+      --bg-soft:#26141d;
+      --surface:#2b1822;
+      --surface-2:#33202a;
+      --ink:#fbeef2;
+      --ink-soft:#d9b3bf;
+      --berry:#e88bab;
+      --berry-deep:#f4c3d4;
+      --rose:#ff8296;
+      --rose-soft:#4a2432;
+      --gold:#e9bc63;
+      --gold-soft:#453517;
+      --teal:#5cc9b4;
+      --teal-soft:#173d36;
+      --line:#472c39;
+      --shadow:0 18px 40px rgba(0,0,0,.45);
+      --chat-in:#33202a;
+      --chat-out:#173d36;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Tajawal",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:"Cairo",sans-serif;line-height:1.35;margin:0}
+  p{margin:0}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Confetti canvas ---------- */
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:120}
+
+  /* ---------- Gate (locked until Dec 7) ---------- */
+  body.locked{overflow:hidden}
+  .gate{
+    position:fixed;inset:0;z-index:90;overflow-y:auto;
+    background:
+      radial-gradient(560px 300px at 88% -60px, var(--rose-soft), transparent 65%),
+      radial-gradient(520px 320px at 6% 110%, var(--gold-soft), transparent 60%),
+      var(--bg-soft);
+    transition:opacity .7s ease;
+  }
+  .gate.gone{opacity:0;pointer-events:none}
+  .gate-inner{position:relative;text-align:center;padding:44px 20px 70px;max-width:640px;margin:0 auto;z-index:2}
+  .gate-badge{
+    width:92px;height:92px;margin:6px auto 20px;border-radius:50%;
+    background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center;color:var(--berry);
+  }
+  .gate-badge svg{width:46px;height:46px}
+  .gate h1{font-size:clamp(34px,7vw,54px);font-weight:900}
+  .gate h1 .name{font-family:"Aref Ruqaa",serif;color:var(--berry);padding:0 4px}
+  .gate-lead{color:var(--ink-soft);font-size:clamp(17px,2.8vw,20px);margin:16px auto 0;max-width:540px}
+  .gate-lead strong{color:var(--berry)}
+  .gcd{display:flex;gap:10px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+  .gcd-box{
+    background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow);
+    border-radius:18px;min-width:76px;padding:10px 8px 6px;text-align:center;
+  }
+  .gcd-box b{display:block;font-family:"Cairo",sans-serif;font-size:32px;line-height:1.25;color:var(--berry)}
+  .gcd-box small{font-size:13.5px;color:var(--ink-soft);font-weight:700}
+  .gate-note{margin:28px auto 0;color:var(--ink-soft);font-size:16px;max-width:460px}
+
+  /* ---------- Bunting ---------- */
+  .bunting{display:flex;justify-content:center;gap:0;overflow:hidden;height:34px}
+  .bunting span{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid var(--rose);flex:none}
+  .bunting span:nth-child(3n+2){border-top-color:var(--gold)}
+  .bunting span:nth-child(3n){border-top-color:var(--teal)}
+  .bunting span:nth-child(4n){border-top-color:var(--berry)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(560px 300px at 88% -60px, var(--rose-soft), transparent 65%),
+      radial-gradient(520px 320px at 6% 110%, var(--gold-soft), transparent 60%),
+      var(--bg-soft);
+    padding:26px 0 84px;
+    overflow:hidden;
+  }
+  .hero-inner{position:relative;text-align:center;padding-top:34px;z-index:2}
+  .date-chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface);border:1.5px solid var(--line);
+    color:var(--berry);font-weight:800;font-size:15px;
+    padding:7px 18px;border-radius:999px;box-shadow:var(--shadow);
+  }
+  .date-chip svg{width:18px;height:18px;flex:none}
+  .hero h1{
+    font-size:clamp(38px,7.5vw,68px);font-weight:900;margin:22px 0 4px;color:var(--ink);
+  }
+  .hero h1 .name{
+    font-family:"Aref Ruqaa",serif;
+    background:none;color:var(--berry);
+    display:inline-block;padding:0 6px;
+  }
+  .hero .age-line{
+    font-family:"Cairo",sans-serif;font-weight:800;
+    font-size:clamp(19px,3.4vw,26px);color:var(--gold);margin-top:6px;
+  }
+  .hero .lead{
+    max-width:620px;margin:16px auto 0;color:var(--ink-soft);
+    font-size:clamp(17px,2.6vw,20px);font-weight:500;
+  }
+  .hero .lead strong{color:var(--ink)}
+  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .btn{
+    border:none;border-radius:999px;padding:12px 28px;
+    font-size:17px;font-weight:800;text-decoration:none;
+    display:inline-flex;align-items:center;gap:9px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--berry);color:#fff;box-shadow:0 12px 26px rgba(142,31,71,.35)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{background:var(--surface);color:var(--berry);border:2px solid var(--berry)}
+  .btn-ghost:hover{transform:translateY(-2px)}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#241016} }
+
+  /* Balloons */
+  .balloon{position:absolute;bottom:-140px;width:64px;opacity:.9;z-index:1;animation:rise linear infinite}
+  .balloon svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.12))}
+  @keyframes rise{
+    0%{transform:translateY(0) rotate(-3deg)}
+    50%{transform:translateY(-55vh) rotate(3deg)}
+    100%{transform:translateY(-115vh) rotate(-3deg)}
+  }
+  .b1{right:6%;animation-duration:17s;animation-delay:0s}
+  .b2{right:16%;animation-duration:22s;animation-delay:5s;width:46px}
+  .b3{left:7%;animation-duration:19s;animation-delay:2.5s;width:54px}
+  .b4{left:17%;animation-duration:25s;animation-delay:8s;width:40px}
+
+  /* ---------- Countdown ---------- */
+  .countdown-band{background:var(--berry);color:#fff;padding:30px 0}
+  @media (prefers-color-scheme: dark){ .countdown-band{background:#31131f} }
+  .countdown-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+  .countdown-band h2{font-size:clamp(20px,3.4vw,27px);font-weight:800;color:#fff}
+  .countdown-band p{color:#ffd9e2;font-size:15.5px}
+  .cd-boxes{display:flex;gap:10px}
+  .cd-box{
+    background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.3);
+    border-radius:16px;min-width:70px;padding:8px 6px 4px;text-align:center;
+  }
+  .cd-box b{display:block;font-family:"Cairo",sans-serif;font-size:27px;line-height:1.2;color:#fff}
+  .cd-box small{font-size:13px;color:#ffd9e2;font-weight:700}
+
+  /* ---------- Sections ---------- */
+  section{padding:78px 0}
+  .sec-head{max-width:640px;margin:0 auto 40px;text-align:center}
+  .sec-head .tag{
+    display:inline-block;background:var(--rose-soft);color:var(--berry);
+    font-weight:800;font-size:14.5px;padding:4px 16px;border-radius:999px;margin-bottom:14px;
+  }
+  .sec-head h2{font-size:clamp(28px,5vw,40px);font-weight:900}
+  .sec-head p{color:var(--ink-soft);margin-top:10px;font-size:18px}
+
+  .reveal{opacity:1}
+
+  /* ---------- Letter ---------- */
+  .letter-zone{background:var(--bg-soft)}
+  .envelope{
+    max-width:720px;margin:0 auto;background:var(--surface);
+    border-radius:22px;box-shadow:var(--shadow);
+    border:1.5px solid var(--line);overflow:hidden;position:relative;
+  }
+  .envelope::before{
+    content:"";position:absolute;inset-inline:0;top:0;height:10px;
+    background:repeating-linear-gradient(-45deg,var(--rose) 0 14px,var(--surface) 14px 28px,var(--gold) 28px 42px,var(--surface) 42px 56px);
+  }
+  .letter-closed{padding:52px 30px 44px;text-align:center}
+  .seal{
+    width:86px;height:86px;margin:0 auto 18px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--rose), var(--berry) 70%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 22px rgba(142,31,71,.35);border:3px dashed rgba(255,255,255,.55);
+    transition:transform .5s ease, opacity .4s ease;
+  }
+  .seal svg{width:40px;height:40px}
+  .envelope.open .seal{transform:scale(.4) rotate(40deg);opacity:0}
+  .letter-closed h3{font-size:24px;font-weight:900}
+  .letter-closed p{color:var(--ink-soft);margin:8px auto 22px;max-width:420px}
+  .letter-body{
+    max-height:0;overflow:hidden;opacity:0;
+    transition:max-height 1s ease,opacity .8s ease .15s;
+  }
+  .envelope.open .letter-body{max-height:2400px;opacity:1}
+  .envelope.open .letter-closed{display:none}
+  .letter-paper{
+    padding:14px clamp(22px,5vw,52px) 46px;
+    font-size:18.5px;line-height:2.15;
+  }
+  .letter-paper .hi{font-family:"Aref Ruqaa",serif;font-size:30px;color:var(--berry);display:block;margin-bottom:6px}
+  .letter-paper p{margin-bottom:16px}
+  .letter-paper .sign{
+    margin-top:26px;font-weight:800;color:var(--berry);
+    font-family:"Cairo",sans-serif;font-size:19px;
+  }
+  .letter-paper .sign small{display:block;color:var(--ink-soft);font-family:"Tajawal",sans-serif;font-weight:500;font-size:15.5px}
+
+  /* ---------- Chat / teasing ---------- */
+  .chat-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;max-width:920px;margin:0 auto}
+  @media (max-width:760px){.chat-grid{grid-template-columns:1fr}}
+  .phone{
+    background:var(--surface);border:2px solid var(--line);border-radius:34px;
+    box-shadow:var(--shadow);padding:18px 16px 22px;max-width:380px;margin:0 auto;width:100%;
+  }
+  .phone-head{
+    display:flex;align-items:center;gap:10px;padding-bottom:12px;
+    border-bottom:1.5px solid var(--line);margin-bottom:16px;
+  }
+  .avatar{
+    width:44px;height:44px;border-radius:50%;flex:none;
+    background:var(--berry);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:"Aref Ruqaa",serif;font-size:22px;padding-top:4px;
+  }
+  .phone-head b{font-family:"Cairo",sans-serif;font-size:17px;display:block;line-height:1.4}
+  .phone-head small{color:var(--teal);font-weight:700;font-size:13.5px}
+  .bubble{
+    max-width:82%;padding:9px 15px;border-radius:18px;margin-bottom:10px;
+    font-size:16.5px;line-height:1.75;width:fit-content;
+  }
+  .bubble.aya{background:var(--chat-in);border:1.5px solid var(--line);border-start-start-radius:4px;margin-inline-start:auto}
+  .bubble.adham{background:var(--chat-out);border-start-end-radius:4px}
+  .bubble .who{display:block;font-size:12.5px;font-weight:800;color:var(--berry);margin-bottom:1px}
+  .bubble.adham .who{color:var(--teal)}
+  .chat-side h3{font-size:clamp(24px,4vw,31px);font-weight:900;margin-bottom:14px}
+  .chat-side p{color:var(--ink-soft);font-size:18px;margin-bottom:14px}
+  .chat-side p strong{color:var(--ink)}
+  .chat-note{
+    background:var(--gold-soft);border-radius:16px;padding:16px 20px;
+    font-weight:700;color:var(--ink);font-size:16.5px;
+  }
+
+  /* ---------- Story numbers ---------- */
+  .story-zone{background:var(--berry);color:#fff}
+  @media (prefers-color-scheme: dark){ .story-zone{background:#31131f} }
+  .story-zone .sec-head h2{color:#fff}
+  .story-zone .sec-head p{color:#ffd9e2}
+  .story-zone .sec-head .tag{background:rgba(255,255,255,.16);color:#ffe9a8}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:920px;margin:0 auto}
+  @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{
+    background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.24);
+    border-radius:20px;padding:24px 14px 18px;text-align:center;
+  }
+  .stat b{font-family:"Cairo",sans-serif;font-size:clamp(24px,4vw,34px);display:block;color:#ffe9a8;line-height:1.3}
+  .stat span{font-size:15.5px;color:#ffd9e2;font-weight:700}
+  .story-foot{max-width:680px;margin:36px auto 0;text-align:center;font-size:18.5px;color:#fff}
+  .story-foot strong{color:#ffe9a8}
+
+  /* ---------- Cake ---------- */
+  .cake-zone{background:var(--bg-soft);text-align:center}
+  .cake-stage{max-width:460px;margin:0 auto}
+  .cake-svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+  .candle{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .candle .flame{
+    transform-box:fill-box;transform-origin:50% 100%;
+    animation:flicker .5s ease-in-out infinite alternate;
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .candle .cbody{transition:opacity .3s ease}
+  .candle.out .flame{opacity:0;transform:scale(.15)}
+  .candle.out .cbody{opacity:.5}
+  .candle:focus{outline:none}
+  .candle:focus-visible .cbody{stroke:var(--berry);stroke-width:2.5}
+  @keyframes flicker{from{transform:scale(1) rotate(-2.5deg)}to{transform:scale(1.1) rotate(2.5deg)}}
+  .cake-msg{min-height:34px;font-weight:800;color:var(--berry);font-size:19px;margin:22px 0 6px;font-family:"Cairo",sans-serif}
+  .cake-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+
+  /* ---------- Wishes ---------- */
+  .wishes{max-width:760px;margin:0 auto;display:grid;gap:14px}
+  .wish{
+    display:flex;gap:16px;align-items:flex-start;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:0 8px 20px rgba(94,18,48,.06);
+  }
+  .wish .num{
+    font-family:"Cairo",sans-serif;font-weight:900;font-size:21px;color:#fff;
+    background:var(--rose);width:42px;height:42px;border-radius:50%;flex:none;
+    display:flex;align-items:center;justify-content:center;padding-top:2px;
+  }
+  .wish:nth-child(2) .num{background:var(--gold)}
+  .wish:nth-child(3) .num{background:var(--teal)}
+  .wish:nth-child(4) .num{background:var(--berry)}
+  .wish h3{font-size:19.5px;font-weight:800}
+  .wish p{color:var(--ink-soft);font-size:16.5px;line-height:1.8}
+
+  /* ---------- Finale ---------- */
+  .finale{background:var(--berry);color:#fff;text-align:center}
+  @media (prefers-color-scheme: dark){ .finale{background:#31131f} }
+  .finale h2{font-size:clamp(30px,5.6vw,46px);font-weight:900;color:#fff}
+  .finale .big-name{font-family:"Aref Ruqaa",serif;color:#ffe9a8}
+  .finale p{max-width:560px;margin:16px auto 28px;color:#ffd9e2;font-size:18.5px}
+  .btn-celebrate{background:#ffe9a8;color:#5f1230;border:none;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+  .finale .from{margin-top:36px;font-weight:800;color:#fff;font-size:18px}
+  .finale .from small{display:block;color:#ffd9e2;font-weight:500;font-size:15px;margin-top:2px}
+
+  footer{padding:26px 20px;text-align:center;color:var(--ink-soft);font-size:14.5px}
+
+  @media (prefers-reduced-motion: reduce){
+    .balloon,.flame{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body class="locked">
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- ================= GATE (locked until Dec 7) ================= -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="الصفحة مقفولة حتى عيد ميلاد آية">
+  <div class="bunting" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="gate-inner">
+    <div class="gate-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11A1.5 1.5 0 0 0 19 19.5V12M12 8v13M12 8c-2.8.3-5.3-.3-6-1.7C5.3 4.9 6.4 3 8.2 3 10.3 3 12 8 12 8zm0 0c2.8.3 5.3-.3 6-1.7.7-1.4-.4-3.3-2.2-3.3C13.7 3 12 8 12 8z"/></svg>
+    </div>
+    <h1>لسه بدري يا <span class="name">آية</span></h1>
+    <p class="gate-lead">في صفحة كاملة معمولة <strong>مخصوص ليكي</strong> ومستخبية ورا العدّاد ده، ومش هتتفتح غير يوم <strong>عيد ميلادك — ٧ ديسمبر</strong>. أول ما يومك يبدأ، الصفحة هتفتح لوحدها وتحتفل بيكي.</p>
+    <div class="gcd" role="timer" aria-label="العد التنازلي لفتح الصفحة">
+      <div class="gcd-box"><b id="gD">–</b><small>يوم</small></div>
+      <div class="gcd-box"><b id="gH">–</b><small>ساعة</small></div>
+      <div class="gcd-box"><b id="gM">–</b><small>دقيقة</small></div>
+      <div class="gcd-box"><b id="gS">–</b><small>ثانية</small></div>
+    </div>
+    <p class="gate-note">احفظي الرابط عندك وارجعي يوم ٧ ديسمبر… أو سيبي الصفحة مفتوحة، وهي هتفتح لوحدها أول ما الساعة تعدّي ١٢ بالليل ويدخل يومك.</p>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="bunting" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="balloon b1" aria-hidden="true"><svg viewBox="0 0 60 90"><ellipse cx="30" cy="26" rx="24" ry="26" fill="#e5536b"/><path d="M26 52h8l-4 7z" fill="#8e1f47"/><path d="M30 59c-4 8 4 10 0 18" stroke="#8e1f47" stroke-width="2" fill="none"/></svg></div>
+  <div class="balloon b2" aria-hidden="true"><svg viewBox="0 0 60 90"><ellipse cx="30" cy="26" rx="24" ry="26" fill="#c9922e"/><path d="M26 52h8l-4 7z" fill="#8a6414"/><path d="M30 59c-4 8 4 10 0 18" stroke="#8a6414" stroke-width="2" fill="none"/></svg></div>
+  <div class="balloon b3" aria-hidden="true"><svg viewBox="0 0 60 90"><ellipse cx="30" cy="26" rx="24" ry="26" fill="#177567"/><path d="M26 52h8l-4 7z" fill="#0d4a41"/><path d="M30 59c-4 8 4 10 0 18" stroke="#0d4a41" stroke-width="2" fill="none"/></svg></div>
+  <div class="balloon b4" aria-hidden="true"><svg viewBox="0 0 60 90"><ellipse cx="30" cy="26" rx="24" ry="26" fill="#8e1f47"/><path d="M26 52h8l-4 7z" fill="#5f1230"/><path d="M30 59c-4 8 4 10 0 18" stroke="#5f1230" stroke-width="2" fill="none"/></svg></div>
+
+  <div class="wrap hero-inner">
+    <span class="date-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21h16M5 21v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8M12 11V8"/><path d="M12 5.5c.9-1.2 2.8-.4 2.4.9-.3 1-1.6 1.2-2.4 2-.8-.8-2.1-1-2.4-2-.4-1.3 1.5-2.1 2.4-.9z" fill="currentColor" stroke="none"/></svg>
+      ٧ ديسمبر • يوم مش عادي خالص
+    </span>
+    <h1>كل سنة وانتِ طيبة<br/>يا <span class="name">آية</span></h1>
+    <p class="age-line" id="ageLine">قربت تكمّلي 22 سنة من النور والضحك</p>
+    <p class="lead">في ناس بتعدّي في حياتنا، وناس بتسكن فيها. وانتِ من أول يوم كلام بينّا وانتِ ساكنة في حتة مفيش حد غيرك وصلها: <strong>حتة الأخت</strong>. الصفحة دي معمولة مخصوص عشانك، وكل تفصيلة فيها ليكي.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#letter">افتحي رسالتك</a>
+      <a class="btn btn-ghost" href="#cake">اعملي أمنية</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= COUNTDOWN ================= -->
+<div class="countdown-band">
+  <div class="wrap">
+    <div>
+      <h2 id="cdTitle">العدّاد شغّال يا آية</h2>
+      <p id="cdSub">فاضل على يومك الكبير… استعدّي للاحتفال</p>
+    </div>
+    <div class="cd-boxes" id="cdBoxes" role="timer" aria-label="العد التنازلي لعيد الميلاد">
+      <div class="cd-box"><b id="cdD">–</b><small>يوم</small></div>
+      <div class="cd-box"><b id="cdH">–</b><small>ساعة</small></div>
+      <div class="cd-box"><b id="cdM">–</b><small>دقيقة</small></div>
+      <div class="cd-box"><b id="cdS">–</b><small>ثانية</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LETTER ================= -->
+<section class="letter-zone" id="letter">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">رسالة مخصوص</span>
+      <h2>في كلام كان لازم يتقال</h2>
+      <p>مش من النوع اللي بيقول كلام كبير كل يوم… بس يومك يستاهل.</p>
+    </div>
+
+    <div class="envelope reveal" id="envelope">
+      <div class="letter-closed">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>
+        </div>
+        <h3>رسالة لآية</h3>
+        <p>مقفولة بختم، ومش بتتفتح غير لصاحبتها. دوسي وافتحيها.</p>
+        <button class="btn btn-primary" id="openLetter" type="button">افتحي الرسالة</button>
+      </div>
+      <div class="letter-body">
+        <div class="letter-paper">
+          <span class="hi">آية…</span>
+          <p>أنا عارف إنّي مش شاطر في الكلام الحلو المرتّب، ولو حاولت أبقى شاعر هضحّكك أكتر ما هأثّر فيكي — فهقولها ببساطة زي ما هي في قلبي بالظبط.</p>
+          <p>انتِ مش «صديقة» وخلاص. الصداقة كلمة صغيرة عليكي. انتِ <strong>أختي</strong> اللي اخترتها بنفسي، واللي وجودها في يومي بقى من الحاجات الثابتة اللي لو غابت بحس إن في حاجة ناقصة — حتى لو غيابك ده كان تأخير في الرد عشر دقايق، وأبدأ أقلق وأسأل: هي فين؟</p>
+          <p>في عيد ميلادك ده بتكمّلي <strong>22 سنة</strong>. رسميًا كبرتي وبقيتي مسؤولة وناضجة وكده… طبعًا ده كلام أعياد ميلاد بس، الحقيقة إنك هتفضلي آية اللي بتضحكني من أول جملة، واللي كلامها بيهوّن أي يوم تقيل، واللي لو ضحكت الدنيا كلها بتضحك معاها.</p>
+          <p>سنة جديدة يعني صفحة جديدة: أحلام أقرب، وضحك أكتر، وناس حواليكي تحبك زي ما تستاهلي بالظبط — لا أقلّ شوية ولا حاجة. وأنا واعدك من دلوقتي: هفضل موجود، في الكلام الحلو وفي الخناقات التافهة وفي كل حاجة بينهم.</p>
+          <p>كل سنة وانتِ طيبة يا آية، وكل سنة وانتِ أقرب لقلبي من السنة اللي قبلها.</p>
+          <p class="sign">أدهم<small>أخوكي… اللي مش بييجي، بس دايمًا موجود</small></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEASING / CHAT ================= -->
+<section id="teasing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">فقرة الضحك</span>
+      <h2>الحوار الأزلي بينّا</h2>
+      <p>في موضوع واحد بنتخانق عليه كل فترة… ولسه محدّش فينا اقتنع.</p>
+    </div>
+
+    <div class="chat-grid">
+      <div class="phone reveal" aria-label="محادثة تخيلية بين آية وأدهم">
+        <div class="phone-head">
+          <div class="avatar">آ</div>
+          <div>
+            <b>آية</b>
+            <small>متصلة الآن — وبتزنّ كالعادة</small>
+          </div>
+        </div>
+        <div class="bubble aya"><span class="who">آية</span>يا أدهم… انزل بقى، عايزة أشوفك!</div>
+        <div class="bubble adham"><span class="who">أدهم</span>مش هاجي.</div>
+        <div class="bubble aya"><span class="who">آية</span>ليه بس؟! دي مرة واحدة!</div>
+        <div class="bubble adham"><span class="who">أدهم</span>ومش هروح برضه. قرار نهائي.</div>
+        <div class="bubble aya"><span class="who">آية</span>طب أنا زعلانة منك رسميًا.</div>
+        <div class="bubble adham"><span class="who">أدهم</span>تمام… هتفضلي زعلانة لحد إمتى؟ عشان عندي حكاية عايز أحكيهالك.</div>
+        <div class="bubble aya"><span class="who">آية</span>…احكي. بس لسه زعلانة على فكرة!</div>
+      </div>
+
+      <div class="chat-side reveal">
+        <h3>«مش هاجي… مش هروح»</h3>
+        <p>هي عايزاني أنزل وأقابلها وتشوفني في الحقيقة، وأنا ثابت على موقفي زي الجبل: <strong>مش هاجي، ومش هروح.</strong> وكل فترة تتفتح نفس الخناقة بنفس الحماس، كأنها أول مرة.</p>
+        <p>والأجمل؟ إن الخناقة عمرها ما كمّلت خمس دقايق. بنزعل، ونتصالح، ونكمّل كلام وحكايات كأن محصلش أي حاجة — لأن اللي بينّا أكبر بكتير من خناقة على نزولة.</p>
+        <div class="chat-note">ملحوظة مهمة: الرفض ده عناد أخوات مش أكتر. يعني لو احتاجتني بجد في أي وقت… هتلاقيني أول واحد موجود، حتى لو «مش هاجي» دي آخر كلمة قولتها قبلها بخمس دقايق.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORY IN NUMBERS ================= -->
+<section class="story-zone">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">حكايتنا</span>
+      <h2>أغرب صداقة… وأحلاها</h2>
+      <p>بنتكلم كتير جدًا كأننا عايشين في بيت واحد، ولسه مشوفناش بعض في الحقيقة ولا مرة. وبرضه مفيش حاجة ناقصة.</p>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b>لا تُحصى</b><span>ساعات الكلام والحكايات بينّا</span></div>
+      <div class="stat reveal"><b>كتير جدًا</b><span>خناقات على موضوع «مش هاجي»</span></div>
+      <div class="stat reveal"><b>صفر… لحد دلوقتي</b><span>مرات اتقابلنا فيها في الحقيقة</span></div>
+      <div class="stat reveal"><b>أخت</b><span>مكانك عندي، من غير تفاوض</span></div>
+    </div>
+    <p class="story-foot reveal">الصداقة الحقيقية مش بتتقاس بالمقابلات ولا بالصور اللي مع بعض. <strong>بتتقاس بمين فضل موجود</strong> — بيرد، وبيسمع، وبيضحّكك وانتَ مضايق. وبالمعيار ده، احنا أغنى اتنين في الدنيا.</p>
+  </div>
+</section>
+
+<!-- ================= CAKE ================= -->
+<section class="cake-zone" id="cake">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">لحظة الأمنية</span>
+      <h2>كيكتك وصلت… أونلاين</h2>
+      <p>بما إن المقابلة لسه متأجلة لأجل غير مسمّى، عملتلك كيكة على قدّ الحال. اطفي الشموع الخمسة واتمنّي أمنية في سرّك — ودوسي على كل شمعة أو على الزرار.</p>
+    </div>
+
+    <div class="cake-stage reveal">
+      <svg class="cake-svg" id="cakeSvg" viewBox="0 0 420 372" role="group" aria-label="كيكة عيد ميلاد من ثلاث طبقات وخمس شموع">
+        <defs>
+          <linearGradient id="gBerry" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b02a55"/><stop offset="1" stop-color="#7c1a3e"/>
+          </linearGradient>
+          <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f0c169"/><stop offset="1" stop-color="#cf9430"/>
+          </linearGradient>
+          <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2768d"/><stop offset="1" stop-color="#d63f5c"/>
+          </linearGradient>
+          <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#efe9dd"/><stop offset="1" stop-color="#c9bda9"/>
+          </linearGradient>
+          <pattern id="candleStripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="8" height="8" fill="#ffffff"/>
+            <rect width="4" height="8" fill="#e5536b"/>
+          </pattern>
+          <radialGradient id="gFlame" cx="0.5" cy="0.78" r="0.7">
+            <stop offset="0" stop-color="#fff3b0"/><stop offset="0.5" stop-color="#ffb52e"/><stop offset="1" stop-color="#f07f13"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Cake stand -->
+        <ellipse cx="210" cy="354" rx="88" ry="9" fill="#a89a87" opacity=".55"/>
+        <path d="M196 314 h28 l7 32 h-42 z" fill="#c6bba9"/>
+        <ellipse cx="210" cy="314" rx="192" ry="15" fill="url(#gPlate)"/>
+        <ellipse cx="210" cy="310" rx="192" ry="15" fill="#f4efe3"/>
+
+        <!-- Bottom tier: berry -->
+        <rect x="45" y="246" width="330" height="64" rx="12" fill="url(#gBerry)"/>
+        <g fill="#fff7ea">
+          <rect x="45" y="246" width="330" height="13" rx="6"/>
+          <circle cx="72" cy="259" r="8"/><circle cx="107" cy="259" r="6"/><circle cx="147" cy="259" r="10"/>
+          <circle cx="192" cy="259" r="6"/><circle cx="237" cy="259" r="9"/><circle cx="282" cy="259" r="6"/>
+          <circle cx="322" cy="259" r="10"/><circle cx="356" cy="259" r="7"/>
+        </g>
+        <g>
+          <rect x="78" y="282" width="12" height="4.4" rx="2.2" fill="#f7e3b8" transform="rotate(24 84 284)"/>
+          <rect x="128" y="292" width="12" height="4.4" rx="2.2" fill="#ffd9df" transform="rotate(-18 134 294)"/>
+          <rect x="182" y="281" width="12" height="4.4" rx="2.2" fill="#d3efe9" transform="rotate(38 188 283)"/>
+          <rect x="238" y="293" width="12" height="4.4" rx="2.2" fill="#f7e3b8" transform="rotate(-28 244 295)"/>
+          <rect x="292" y="282" width="12" height="4.4" rx="2.2" fill="#ffd9df" transform="rotate(14 298 284)"/>
+          <circle cx="104" cy="296" r="3.2" fill="#d3efe9"/><circle cx="212" cy="296" r="3.2" fill="#ffd9df"/>
+          <circle cx="322" cy="295" r="3.2" fill="#f7e3b8"/>
+        </g>
+
+        <!-- Middle tier: gold -->
+        <rect x="75" y="188" width="270" height="58" rx="12" fill="url(#gGold)"/>
+        <g fill="#fff7ea">
+          <rect x="75" y="188" width="270" height="13" rx="6"/>
+          <circle cx="97" cy="201" r="7"/><circle cx="132" cy="201" r="9"/><circle cx="172" cy="201" r="6"/>
+          <circle cx="212" cy="201" r="10"/><circle cx="252" cy="201" r="6"/><circle cx="292" cy="201" r="9"/>
+          <circle cx="326" cy="201" r="7"/>
+        </g>
+        <g>
+          <rect x="104" y="220" width="12" height="4.4" rx="2.2" fill="#8e1f47" transform="rotate(-22 110 222)"/>
+          <rect x="158" y="230" width="12" height="4.4" rx="2.2" fill="#177567" transform="rotate(30 164 232)"/>
+          <rect x="214" y="219" width="12" height="4.4" rx="2.2" fill="#e5536b" transform="rotate(-12 220 221)"/>
+          <rect x="268" y="230" width="12" height="4.4" rx="2.2" fill="#ffffff" transform="rotate(24 274 232)"/>
+          <circle cx="136" cy="234" r="3.2" fill="#e5536b"/><circle cx="244" cy="234" r="3.2" fill="#8e1f47"/>
+          <circle cx="300" cy="222" r="3.2" fill="#177567"/>
+        </g>
+
+        <!-- Top tier: rose -->
+        <rect x="110" y="132" width="200" height="56" rx="12" fill="url(#gRose)"/>
+        <g fill="#fff7ea">
+          <rect x="110" y="132" width="200" height="13" rx="6"/>
+          <circle cx="131" cy="145" r="7"/><circle cx="161" cy="145" r="9"/><circle cx="196" cy="145" r="6"/>
+          <circle cx="231" cy="145" r="10"/><circle cx="266" cy="145" r="6"/><circle cx="295" cy="145" r="8"/>
+        </g>
+        <g>
+          <circle cx="140" cy="168" r="3.2" fill="#ffffff"/><circle cx="182" cy="176" r="3.2" fill="#f7e3b8"/>
+          <circle cx="226" cy="167" r="3.2" fill="#ffffff"/><circle cx="268" cy="176" r="3.2" fill="#f7e3b8"/>
+          <rect x="156" y="163" width="11" height="4.2" rx="2.1" fill="#ffffff" transform="rotate(28 161 165)"/>
+          <rect x="246" y="164" width="11" height="4.2" rx="2.1" fill="#ffffff" transform="rotate(-24 251 166)"/>
+        </g>
+
+        <!-- Cherries between the candles -->
+        <g>
+          <path d="M156 124 q2 -8 9 -11" stroke="#3f7a4e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="156" cy="130" r="6.5" fill="#c21847"/><circle cx="153.8" cy="127.8" r="2.2" fill="#ffffff" opacity=".8"/>
+          <path d="M192 124 q2 -8 9 -11" stroke="#3f7a4e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="192" cy="130" r="6.5" fill="#c21847"/><circle cx="189.8" cy="127.8" r="2.2" fill="#ffffff" opacity=".8"/>
+          <path d="M228 124 q2 -8 9 -11" stroke="#3f7a4e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="228" cy="130" r="6.5" fill="#c21847"/><circle cx="225.8" cy="127.8" r="2.2" fill="#ffffff" opacity=".8"/>
+          <path d="M264 124 q2 -8 9 -11" stroke="#3f7a4e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="264" cy="130" r="6.5" fill="#c21847"/><circle cx="261.8" cy="127.8" r="2.2" fill="#ffffff" opacity=".8"/>
+        </g>
+
+        <!-- Candles -->
+        <g class="candle" tabindex="0" role="button" aria-label="شمعة 1">
+          <path class="flame" d="M138 52 C146 66 146 75 138 84 C130 75 130 66 138 52 Z" fill="url(#gFlame)"/>
+          <line x1="138" y1="84" x2="138" y2="90" stroke="#6b4a2f" stroke-width="2.4" stroke-linecap="round"/>
+          <rect class="cbody" x="131.5" y="90" width="13" height="42" rx="4" fill="url(#candleStripes)" stroke="rgba(120,30,60,.25)"/>
+        </g>
+        <g class="candle" tabindex="0" role="button" aria-label="شمعة 2">
+          <path class="flame" d="M174 52 C182 66 182 75 174 84 C166 75 166 66 174 52 Z" fill="url(#gFlame)"/>
+          <line x1="174" y1="84" x2="174" y2="90" stroke="#6b4a2f" stroke-width="2.4" stroke-linecap="round"/>
+          <rect class="cbody" x="167.5" y="90" width="13" height="42" rx="4" fill="url(#candleStripes)" stroke="rgba(120,30,60,.25)"/>
+        </g>
+        <g class="candle" tabindex="0" role="button" aria-label="شمعة 3">
+          <path class="flame" d="M210 52 C218 66 218 75 210 84 C202 75 202 66 210 52 Z" fill="url(#gFlame)"/>
+          <line x1="210" y1="84" x2="210" y2="90" stroke="#6b4a2f" stroke-width="2.4" stroke-linecap="round"/>
+          <rect class="cbody" x="203.5" y="90" width="13" height="42" rx="4" fill="url(#candleStripes)" stroke="rgba(120,30,60,.25)"/>
+        </g>
+        <g class="candle" tabindex="0" role="button" aria-label="شمعة 4">
+          <path class="flame" d="M246 52 C254 66 254 75 246 84 C238 75 238 66 246 52 Z" fill="url(#gFlame)"/>
+          <line x1="246" y1="84" x2="246" y2="90" stroke="#6b4a2f" stroke-width="2.4" stroke-linecap="round"/>
+          <rect class="cbody" x="239.5" y="90" width="13" height="42" rx="4" fill="url(#candleStripes)" stroke="rgba(120,30,60,.25)"/>
+        </g>
+        <g class="candle" tabindex="0" role="button" aria-label="شمعة 5">
+          <path class="flame" d="M282 52 C290 66 290 75 282 84 C274 75 274 66 282 52 Z" fill="url(#gFlame)"/>
+          <line x1="282" y1="84" x2="282" y2="90" stroke="#6b4a2f" stroke-width="2.4" stroke-linecap="round"/>
+          <rect class="cbody" x="275.5" y="90" width="13" height="42" rx="4" fill="url(#candleStripes)" stroke="rgba(120,30,60,.25)"/>
+        </g>
+      </svg>
+      <p class="cake-msg" id="cakeMsg">الشموع مولّعة… انفخي فيهم!</p>
+      <div class="cake-actions">
+        <button class="btn btn-primary" id="blowAll" type="button">اطفي كل الشموع</button>
+        <button class="btn btn-ghost" id="relight" type="button">ولّعيهم تاني</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WISHES ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">سنتك الـ22</span>
+      <h2>أمنياتي ليكي في السنة الجديدة</h2>
+      <p>مش أمنيات أعياد ميلاد جاهزة… دي من القلب، وليكي انتِ بالذات.</p>
+    </div>
+    <div class="wishes">
+      <div class="wish reveal">
+        <span class="num">1</span>
+        <div>
+          <h3>سنة تحقّقي فيها اللي نفسك فيه</h3>
+          <p>كل حاجة بتتمنّيها في سرّك وانتِ ساكتة… السنة دي تقرّب منك خطوات حقيقية، وتشوفي بنفسك إن تعبك عمره ما بيروح هدر.</p>
+        </div>
+      </div>
+      <div class="wish reveal">
+        <span class="num">2</span>
+        <div>
+          <h3>ضحك ما يخلصش</h3>
+          <p>ضحكتك دي بالذات تفضل موجودة كل يوم، وتفضلي تلاقي أسباب تضحكي حتى في الأيام العادية — وأنا هساعد في الجزء ده، متقلقيش.</p>
+        </div>
+      </div>
+      <div class="wish reveal">
+        <span class="num">3</span>
+        <div>
+          <h3>ناس تحبّك زي ما تستاهلي</h3>
+          <p>حوليكي دايمًا ناس تقدّرك وتفهم قيمتك من غير ما تضطري تشرحي نفسك. وانتِ أصلًا تستاهلي الدنيا كلها، مش بس ناس حلوة.</p>
+        </div>
+      </div>
+      <div class="wish reveal">
+        <span class="num">4</span>
+        <div>
+          <h3>و… مقابلة حقيقية أخيرًا؟</h3>
+          <p>الأمنية دي انتِ اللي هتتمنّيها غالبًا. ردّي الرسمي معروف: مش هاجي ومش هروح. بس بيني وبينك؟ لو حصلت يومًا ما، هتكون من أحلى أيامنا. لحد ما تحصل… الكلام بينّا مش هيقف ثانية واحدة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINALE ================= -->
+<section class="finale">
+  <div class="wrap reveal">
+    <h2>كل سنة وانتِ طيبة يا <span class="big-name">آية</span></h2>
+    <p>أحلى ما في السنين اللي عدّت إنها جابتك لحد عندي. وسنتك الجديدة هتكون أجمل — بوجودك فيها، وبكلامنا اللي مش بيخلص، وبخناقاتنا اللي مش بتكمل.</p>
+    <button class="btn btn-celebrate" id="celebrate" type="button">فرقعي الاحتفال</button>
+    <p class="from">من أدهم<small>٧ ديسمبر ٢٠٢٦ — اتعملت بحب وعناد أخوات</small></p>
+  </div>
+</section>
+
+<footer>صفحة اتعملت مخصوص لآية، في يومها المميز — ٧ ديسمبر.</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Confetti ---------- */
+  var canvas = document.getElementById("confetti");
+  var ctx = canvas.getContext("2d");
+  var parts = [], raf = null;
+  var COLORS = ["#e5536b","#c9922e","#177567","#8e1f47","#ffb52e","#ff8296"];
+  function sizeCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas);
+
+  function burst(x, y, count){
+    if (reduceMotion) return;
+    for (var i=0;i<count;i++){
+      var a = Math.random()*Math.PI*2, sp = 3+Math.random()*8;
+      parts.push({
+        x:x, y:y,
+        vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-4,
+        w:5+Math.random()*6, h:8+Math.random()*8,
+        c:COLORS[Math.floor(Math.random()*COLORS.length)],
+        r:Math.random()*Math.PI, vr:(Math.random()-.5)*.3,
+        life:70+Math.random()*50
+      });
+    }
+    if(!raf) tick();
+  }
+  function tick(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    parts = parts.filter(function(p){ return p.life>0 && p.y < canvas.height+30; });
+    parts.forEach(function(p){
+      p.x+=p.vx; p.y+=p.vy; p.vy+=.16; p.vx*=.99; p.r+=p.vr; p.life--;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r);
+      ctx.globalAlpha = Math.min(1, p.life/40);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    });
+    if(parts.length){ raf = requestAnimationFrame(tick); }
+    else { raf=null; ctx.clearRect(0,0,canvas.width,canvas.height); }
+  }
+  function bigCelebration(){
+    var w = window.innerWidth;
+    burst(w*0.25, window.innerHeight*0.3, 60);
+    burst(w*0.75, window.innerHeight*0.3, 60);
+    setTimeout(function(){ burst(w*0.5, window.innerHeight*0.2, 80); }, 220);
+  }
+  document.getElementById("celebrate").addEventListener("click", bigCelebration);
+  setTimeout(function(){ if (pageOpen) bigCelebration(); }, 900);
+
+  /* ---------- Countdown to Dec 7 ---------- */
+  function nextBirthday(){
+    var now = new Date();
+    var y = now.getFullYear();
+    var b = new Date(y, 11, 7, 0, 0, 0);
+    var endOfDay = new Date(y, 11, 7, 23, 59, 59);
+    if (now > endOfDay) b = new Date(y+1, 11, 7, 0, 0, 0);
+    return { target:b, isDay: now >= b && now <= endOfDay };
+  }
+  var cd = nextBirthday();
+  var elD=document.getElementById("cdD"), elH=document.getElementById("cdH"),
+      elM=document.getElementById("cdM"), elS=document.getElementById("cdS");
+  function pad(n){ return (n<10?"0":"")+n; }
+  function updateCd(){
+    var now = new Date();
+    if (cd.isDay){
+      document.getElementById("ageLine").textContent = "النهاردة بتكمّلي 22 سنة من النور والضحك";
+      document.getElementById("cdTitle").textContent = "النهاردة عيد ميلادك يا آية!";
+      document.getElementById("cdSub").textContent = "اليوم اللي الدنيا نورت فيه من 22 سنة… احتفلي براحتك، اليوم يومك";
+      elD.textContent="0"; elH.textContent="0"; elM.textContent="0"; elS.textContent="0";
+      return;
+    }
+    var diff = Math.max(0, cd.target - now);
+    elD.textContent = Math.floor(diff/86400000);
+    elH.textContent = pad(Math.floor(diff/3600000)%24);
+    elM.textContent = pad(Math.floor(diff/60000)%60);
+    elS.textContent = pad(Math.floor(diff/1000)%60);
+  }
+  updateCd();
+  setInterval(updateCd, 1000);
+
+  /* ---------- Gate: page stays locked until Dec 7 ---------- */
+  var gate = document.getElementById("gate");
+  var gD=document.getElementById("gD"), gH=document.getElementById("gH"),
+      gM=document.getElementById("gM"), gS=document.getElementById("gS");
+  var pageOpen = false;
+  function dec7(y){ return new Date(y, 11, 7, 0, 0, 0); }
+  function dec14(y){ return new Date(y, 11, 14, 0, 0, 0); }
+  function isOpenNow(now){
+    var y = now.getFullYear();
+    return now >= dec7(y) && now < dec14(y);
+  }
+  function unlock(animate){
+    if (pageOpen) return;
+    pageOpen = true;
+    document.body.classList.remove("locked");
+    if (animate){
+      gate.classList.add("gone");
+      setTimeout(function(){ gate.style.display = "none"; }, 750);
+      cd = nextBirthday();
+      updateCd();
+      bigCelebration();
+    } else {
+      gate.style.display = "none";
+    }
+  }
+  function gateTick(){
+    var now = new Date();
+    if (isOpenNow(now)){ unlock(true); return; }
+    var y = now.getFullYear();
+    var target = now < dec7(y) ? dec7(y) : dec7(y + 1);
+    var diff = Math.max(0, target - now);
+    gD.textContent = Math.floor(diff/86400000);
+    gH.textContent = pad(Math.floor(diff/3600000)%24);
+    gM.textContent = pad(Math.floor(diff/60000)%60);
+    gS.textContent = pad(Math.floor(diff/1000)%60);
+  }
+  if (isOpenNow(new Date())){ unlock(false); }
+  else { gateTick(); setInterval(gateTick, 1000); }
+
+  /* ---------- Letter ---------- */
+  var env = document.getElementById("envelope");
+  document.getElementById("openLetter").addEventListener("click", function(){
+    env.classList.add("open");
+    var r = env.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + 120, 50);
+  });
+
+  /* ---------- Cake candles ---------- */
+  var candles = Array.prototype.slice.call(document.querySelectorAll(".candle"));
+  var cakeMsg = document.getElementById("cakeMsg");
+  function refreshCake(){
+    var lit = candles.filter(function(c){ return !c.classList.contains("out"); }).length;
+    if (lit === 0){
+      cakeMsg.textContent = "برافو! طفيتيهم كلهم… أمنيتك اتسجلت خلاص، وهي في الطريق إليكي.";
+      var stage = document.querySelector(".cake-stage").getBoundingClientRect();
+      burst(stage.left + stage.width/2, stage.top + 60, 90);
+    } else if (lit === candles.length){
+      cakeMsg.textContent = "الشموع مولّعة… انفخي فيهم!";
+    } else {
+      cakeMsg.textContent = "فاضل " + lit + (lit===1 ? " شمعة واحدة" : " شموع") + "… كمّلي!";
+    }
+  }
+  candles.forEach(function(c){
+    c.addEventListener("click", function(){
+      c.classList.toggle("out");
+      refreshCake();
+    });
+    c.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        c.classList.toggle("out");
+        refreshCake();
+      }
+    });
+  });
+  document.getElementById("blowAll").addEventListener("click", function(){
+    candles.forEach(function(c){ c.classList.add("out"); });
+    refreshCake();
+  });
+  document.getElementById("relight").addEventListener("click", function(){
+    candles.forEach(function(c){ c.classList.remove("out"); });
+    refreshCake();
+  });
+
+  /* Sections are always visible — no scroll-gated content. */
+})();
+</script>
+</body>
+</html>
